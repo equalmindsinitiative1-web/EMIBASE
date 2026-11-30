@@ -187,5 +187,20 @@
       alert(`Thank you for choosing to give $${selectedAmount} to Equal Minds Initiative! Online donations are coming soon.`);
     }
   });
+  // ----- Keep section navigation from changing the URL -----
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const targetId = link.getAttribute("href").slice(1);
+      const target = document.getElementById(targetId);
 
+      if (target) {
+        e.preventDefault();
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+    });
+  });
 })();
