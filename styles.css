@@ -308,3 +308,27 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
   transform: translateY(-4px);
   box-shadow: 0 14px 30px rgba(11, 58, 138, 0.12);
 }
+/* ===== Faster, More Responsive Hover Effects ===== */
+
+.card {
+  transition:
+    transform 0.18s ease-out,
+    box-shadow 0.18s ease-out !important;
+  transition-delay: 0s !important;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  transition-delay: 0s !important;
+}
+
+.btn,
+.amount,
+.link {
+  transition:
+    transform 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    background-color 0.18s ease-out,
+    color 0.18s ease-out !important;
+  transition-delay: 0s !important;
+}
