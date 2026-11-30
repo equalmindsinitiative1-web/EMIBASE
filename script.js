@@ -187,20 +187,33 @@
       alert(`Thank you for choosing to give $${selectedAmount} to Equal Minds Initiative! Online donations are coming soon.`);
     }
   });
-  // ----- Keep section navigation from changing the URL -----
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const targetId = link.getAttribute("href").slice(1);
-      const target = document.getElementById(targetId);
+    // ----- Scroll to sections without changing the URL -----
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="#"]');
 
-      if (target) {
-        e.preventDefault();
+    if (!link) return;
 
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
+    const targetId = link.getAttribute("href").substring(1);
+    const target = document.getElementById(targetId);
+
+    if (!target) return;
+
+    e.preventDefault();
+
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
+
+    // Remove any URL fragment
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }, true);
+
+  // Return to the homepage top if refreshed with a section URL
+  window.addEventListener("load", () => {
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      window.scrollTo(0, 0);
+    }
   });
 })();
