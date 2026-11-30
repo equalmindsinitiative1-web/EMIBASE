@@ -214,11 +214,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
 }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
-/* Stagger the cards */
-.cards > :nth-child(1) { transition-delay: 0.05s; }
-.cards > :nth-child(2) { transition-delay: 0.15s; }
-.cards > :nth-child(3) { transition-delay: 0.25s; }
-.cards > :nth-child(4) { transition-delay: 0.35s; }
 
 /* Responsive */
 @media (max-width: 1000px) and (min-width: 761px) {
@@ -300,27 +295,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
 
 /* ===== Only Main Content Cards Float ===== */
 
-.card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(11, 58, 138, 0.12);
-}
-/* ===== Faster, More Responsive Hover Effects ===== */
-
-.card {
-  transition:
-    transform 0.18s ease-out,
-    box-shadow 0.18s ease-out !important;
-  transition-delay: 0s !important;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  transition-delay: 0s !important;
-}
 
 .btn,
 .amount,
@@ -330,5 +305,17 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
     box-shadow 0.18s ease-out,
     background-color 0.18s ease-out,
     color 0.18s ease-out !important;
+  transition-delay: 0s !important;
+}
+/* Faster card hover response */
+.cards .card {
+  transition: transform 0.12s ease-out,
+              box-shadow 0.12s ease-out !important;
+  transition-delay: 0s !important;
+}
+
+.cards .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(11, 58, 138, 0.12);
   transition-delay: 0s !important;
 }
