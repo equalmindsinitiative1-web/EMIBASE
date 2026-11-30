@@ -13,6 +13,7 @@
   const DONATION_URL = "";
   const MAX_DONATION = 10000;
   const FORM_COOLDOWN_MS = 30 * 1000; // wait 30s between form submissions
+  const FORMSPREE_URL = "https://formspree.io/f/xjywdgay";
 
   // Footer year
   const yearEl = document.getElementById("year");
@@ -21,16 +22,50 @@
   // ----- Mobile menu -----
   const toggle = document.querySelector(".nav-toggle");
   const navLinks = document.querySelector(".nav-links");
+  const dropdown = document.querySelector(".nav-dropdown");
+  const dropdownToggle = document.querySelector(".dropdown-toggle");
+
+  function setDropdown(open) {
+    if (!dropdown) return;
+    dropdown.classList.toggle("open", open);
+    dropdownToggle.setAttribute("aria-expanded", String(open));
+  }
 
   function setMenu(open) {
     navLinks.classList.toggle("open", open);
     toggle.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
+    if (!open) setDropdown(false);
   }
 
   if (toggle && navLinks) {
     toggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
-    navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+    navLinks.querySelectorAll("a").forEach((link) =>
+      link.addEventListener("click", () => {
+        setMenu(false);
+        if (document.activeElement) document.activeElement.blur(); // closes the hover/focus dropdown too
+      })
+    );
+  }
+
+  // ----- Contact dropdown -----
+  // Desktop: opens on hover (CSS). Phone / keyboard: tap or press the ▾ arrow.
+  if (dropdown && dropdownToggle) {
+    dropdownToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setDropdown(!dropdown.classList.contains("open"));
+    });
+    // Click anywhere else closes it
+    document.addEventListener("click", (e) => {
+      if (!dropdown.contains(e.target)) setDropdown(false);
+    });
+    // Escape key closes it
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setDropdown(false);
+        if (dropdown.contains(document.activeElement)) document.activeElement.blur();
+      }
+    });
   }
 
   // Header shadow on scroll
@@ -42,32 +77,28 @@
   );
 
   // ----- Scroll reveal animation -----
- // ----- Scroll reveal animation -----
-const revealEls = document.querySelectorAll(
-  "main .section .container > *, .cards > *, .stats > *"
-);
+  const revealEls = document.querySelectorAll(
+    "main .section .container > *, .cards > *, .stats > *"
+  );
 
-if ("IntersectionObserver" in window) {
-  revealEls.forEach((el, index) => {
-    el.classList.add("reveal");
-
-    const observer = new IntersectionObserver(
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.12 }
     );
+    revealEls.forEach((el) => {
+      el.classList.add("reveal");
+      revealObserver.observe(el);
+    });
+  }
 
-    observer.observe(el);
-  });
-} else {
-  revealEls.forEach((el) => el.classList.add("visible"));
-}
   // ----- Animated impact counters -----
   function animateCount(el) {
     const target = Number.parseInt(el.dataset.target, 10);
@@ -170,9 +201,10 @@ if ("IntersectionObserver" in window) {
     })
   );
 
-  // ----- Contact form: validation + spam protection -----
+  // ----- Contact form: validation + spam protection + Formspree -----
   const form = document.getElementById("contactForm");
   const statusEl = document.getElementById("formStatus");
+  const submitBtn = form.querySelector('button[type="submit"]');
   const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
   let lastSubmit = 0;
 
@@ -222,35 +254,32 @@ if ("IntersectionObserver" in window) {
       return;
     }
 
-   lastSubmit = now;
+    lastSubmit = now;
+    submitBtn.disabled = true;
+    showStatus("Sending…", "success");
 
-try {
-  const response = await fetch("https://formspree.io/f/xjywdgay", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Accept": "application/json"
-    },
-    body: JSON.stringify(data)
-  });
+    try {
+      const response = await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
-  if (!response.ok) {
-    throw new Error("Submission failed");
-  }
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
 
-  const firstName = data.name.split(/\s+/)[0];
-
-  showStatus(
-    `Thanks, ${firstName}! We'll be in touch soon.`,
-    "success"
-  );
-
-  form.reset();
-
-} catch (error) {
-  showStatus(
-    "Unable to send your message. Please try again.",
-    "error"
-  );
+      const firstName = data.name.split(/\s+/)[0];
+      showStatus(`Thanks, ${firstName}! We'll be in touch soon.`, "success");
+      form.reset();
+    } catch (error) {
+      lastSubmit = 0; // let them try again right away if it failed
+      showStatus("Unable to send your message. Please try again.", "error");
+    } finally {
+      submitBtn.disabled = false;
+    }
   });
 })();
