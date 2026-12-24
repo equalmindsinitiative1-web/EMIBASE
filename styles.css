@@ -41,4 +41,22 @@ footer a{display:inline-block;margin:6px 14px;text-decoration:underline}
 @media(max-width:800px){.three,.two{grid-template-columns:minmax(0,420px)}nav.three{grid-template-columns:repeat(2,minmax(0,240px))}nav .in h3{font-size:8cqw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .run>div{display:flex;align-items:center}.spin{width:44px;height:44px;flex:none;animation:spin 6s linear infinite}.spin path{fill:#0A47B0}@keyframes spin{to{rotate:360deg}}.rib:hover .run{animation-play-state:paused}
- 
+/* ===== Compact sizes ===== */
+body{font-size:16px}
+section{padding:28px 20px}
+h1{font-size:clamp(30px,4vw,48px);margin:6px 0 12px}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.name{font-size:18px}
+.lead{margin-bottom:12px}
+.btn,.amount,input{padding:9px 18px;font-size:15px}
+.grid{margin-top:12px}
+.three{grid-template-columns:repeat(3,minmax(0,310px))}
+.two{grid-template-columns:repeat(2,minmax(0,330px))}
+nav.three{grid-template-columns:repeat(3,minmax(0,220px))}
+.box{max-width:720px;margin:0 auto;padding:24px 20px;border-radius:22px}
+.banner{height:140px}
+.rib{padding:4px 0}.r1{top:22px}.r2{top:68px}
+.run span{font-size:24px;margin:0 14px}
+.spin{width:26px;height:26px}
+footer{padding:22px 20px}
+@media(max-width:800px){.three{grid-template-columns:minmax(0,320px)}.two{grid-template-columns:minmax(0,320px)}nav.three{grid-template-columns:repeat(2,minmax(0,170px))}}
