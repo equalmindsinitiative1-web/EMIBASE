@@ -60,3 +60,11 @@ nav.three{grid-template-columns:repeat(3,minmax(0,220px))}
 .spin{width:26px;height:26px}
 footer{padding:22px 20px}
 @media(max-width:800px){.three{grid-template-columns:minmax(0,320px)}.two{grid-template-columns:minmax(0,320px)}nav.three{grid-template-columns:repeat(2,minmax(0,170px))}}
+/* ===== HALF SIZE ===== */
+h1{font-size:clamp(26px,3vw,36px)}
+h2{font-size:24px}
+section{padding:20px 16px}
+.three{grid-template-columns:repeat(3,minmax(0,230px))}
+.two{grid-template-columns:repeat(2,minmax(0,270px))}
+nav.three{grid-template-columns:repeat(3,minmax(0,200px))}
+@media(max-width:800px){.three,.two{grid-template-columns:minmax(0,270px)}nav.three{grid-template-columns:repeat(2,minmax(0,160px))}}
