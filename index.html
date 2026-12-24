@@ -1,216 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Security: only allow resources from this site, and Google Fonts. Blocks injected scripts (XSS). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Equal Minds Initiative (EMI)</title>
-  <meta name="description" content="Equal Minds Initiative helps underprivileged students learn through free tutoring, school supplies, and mentorship." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" href="logo.png" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Equal Minds Initiative (EMI)</title>
+<meta name="description" content="Equal Minds Initiative helps underprivileged students learn through free tutoring, school supplies, and mentorship." />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&display=swap" rel="stylesheet" />
+<link rel="icon" href="logo.png" />
+<link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-  <!-- ===== Header / Nav ===== -->
-  <header class="site-header">
-    <div class="container nav">
-      <a href="#home" class="logo">
-        <img src="logo.png" alt="Equal Minds Initiative logo" class="logo-img" />
-        <span class="logo-text">Equal Minds Initiative</span>
-      </a>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#programs">Programs</a>
-        <a href="#impact">Impact</a>
-        <a href="#involved">Get Involved</a>
-
-        <!-- Contact dropdown: opens on hover (desktop) or tapping the arrow (phone) -->
-        <div class="nav-dropdown">
-          <button class="dropdown-toggle" aria-expanded="false" aria-controls="contactMenu">
-            Contact <span class="caret">▾</span>
-          </button>
-          <div class="dropdown-menu" id="contactMenu">
-            <div class="dropdown-col">
-              <p class="dropdown-heading">Contact Us</p>
-              <a href="https://www.instagram.com/equalmindsinitiative/" target="_blank" rel="noopener noreferrer">
-                <span class="dd-icon">📸</span> Instagram
-              </a>
-              <a href="https://discord.gg/EMN6qVCVTB" target="_blank" rel="noopener noreferrer">
-                <span class="dd-icon">💬</span> Discord
-              </a>
-              <a href="mailto:equalmindsinitiative1@gmail.com">
-                <span class="dd-icon">✉️</span> Gmail
-              </a>
-            </div>
-            <div class="dropdown-col">
-              <p class="dropdown-heading">Get Involved</p>
-              <a href="https://forms.gle/qsBbgKbRVrumvgT9A" target="_blank" rel="noopener noreferrer">
-                <span class="dd-icon">📚</span> Become a Tutor
-              </a>
-              <a href="mailto:equalmindsinitiative1@gmail.com?subject=Organizing%20a%20Supply%20Drive">
-                <span class="dd-icon">🎒</span> Organize a Drive
-              </a>
-              <a href="mailto:equalmindsinitiative1@gmail.com?subject=Partnering%20with%20EMI">
-                <span class="dd-icon">🤝</span> Partner With Us
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <a href="#donate" class="btn btn-small">Donate</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- ===== Hero ===== -->
-    <section id="home" class="hero">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">Equal Minds Initiative</p>
-          <h1>You aren't behind.<br />You're just thinking differently.</h1>
-          <p class="lead">
-            Equal Minds Initiative helps underprivileged students learn and thrive through
-            free tutoring, school supplies, and caring mentorship.
-          </p>
-          <div class="hero-actions">
-            <a href="#involved" class="btn">Volunteer With Us</a>
-            <a href="#donate" class="btn btn-outline">Support a Student</a>
-          </div>
-        </div>
-        <div class="hero-logo">
-          <img src="logo.png" alt="Equal Minds Initiative (EMI) logo" />
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== About ===== -->
-    <section id="about" class="section">
-      <div class="container mission-center">
-        <p class="eyebrow">Our Mission</p>
-        <h2>
-          Here at EMI, our mission is to connect students
-          from underserved communities with volunteer tutors,
-          put essential learning supplies in their hands,
-          and build the confidence they need to succeed
-          in school and beyond.
-        </h2>
-      </div>
-    </section>
-
-    <!-- ===== Programs ===== -->
-    <section id="programs" class="section section-alt">
-      <div class="container">
-        <p class="eyebrow center">What We Do</p>
-        <h2 class="center">Our Programs</h2>
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon">📚</div>
-            <h3>Free Tutoring</h3>
-            <p>One-on-one and small-group sessions in math, reading, science, and writing. Both in person and online.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">✏️</div>
-            <h3>School Supplies</h3>
-            <p>Backpacks, notebooks, calculators, and books so no student starts the year without the basics.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🤝</div>
-            <h3>Mentorship</h3>
-            <p>Role models who help with study habits, goal-setting, and planning for education.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">💻</div>
-            <h3>Digital Access</h3>
-            <p>Help getting connected to devices and online learning resources that make modern schoolwork possible.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Impact (replace numbers with your real stats) ===== -->
-    <section id="impact" class="section impact">
-      <div class="container">
-        <p class="eyebrow center light">Our Impact</p>
-        <h2 class="center">Every number is a student.</h2>
-        <div class="stats">
-          <div class="stat"><span class="stat-num" data-target="67676767">0</span><span class="stat-label">Students tutored</span></div>
-          <div class="stat"><span class="stat-num" data-target="0">0</span><span class="stat-label">Supply kits given</span></div>
-          <div class="stat"><span class="stat-num" data-target="10">0</span><span class="stat-label">Volunteer tutors</span></div>
-          <div class="stat"><span class="stat-num" data-target="33">0</span><span class="stat-label">Tutoring hours</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Get Involved ===== -->
-    <section id="involved" class="section">
-      <div class="container">
-        <p class="eyebrow center">Get Involved</p>
-        <h2 class="center">There's a place for you at EMI.</h2>
-        <div class="cards cards-3">
-          <article class="card">
-            <h3>Become a Tutor</h3>
-            <p>Share an hour or two a week helping a student master a subject. No teaching degree required, just patience and care.</p>
-            <a href="https://forms.gle/qsBbgKbRVrumvgT9A" class="link" target="_blank" rel="noopener noreferrer">Sign up →</a>
-          </article>
-          <article class="card">
-            <h3>Donate Supplies</h3>
-            <p>Organize a supply drive at your school, office, or community group and help us fill backpacks.</p>
-            <a href="mailto:equalmindsinitiative1@gmail.com?subject=Organizing%20a%20Supply%20Drive" class="link">Start a drive →</a>
-          </article>
-          <article class="card">
-            <h3>Partner With Us</h3>
-            <p>Schools, libraries, and businesses can partner with EMI to reach more students in need.</p>
-            <a href="mailto:equalmindsinitiative1@gmail.com?subject=Partnering%20with%20EMI" class="link">Partner →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Donate ===== -->
-    <section id="donate" class="section section-alt">
-      <div class="container donate">
-        <div>
-          <p class="eyebrow">Donate</p>
-          <h2>Your gift opens doors.</h2>
-          <p class="donate-impact" id="donateImpact">$25 provides a full school supply kit for one student.</p>
-        </div>
-        <div class="donate-box">
-          <div class="amounts">
-            <button class="amount" data-amount="10">$10</button>
-            <button class="amount active" data-amount="25">$25</button>
-            <button class="amount" data-amount="50">$50</button>
-            <button class="amount" data-amount="100">$100</button>
-          </div>
-          <input type="number" id="customAmount" min="1" max="10000" step="1" inputmode="numeric" placeholder="Other amount ($)" aria-label="Other donation amount in dollars" />
-          <button class="btn btn-full" id="donateBtn">Donate $25</button>
-          <p class="fine-print">Connect this button to your payment provider (PayPal, Stripe, Givebutter, etc.).</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <img src="logo.png" alt="EMI logo" class="footer-logo" />
-        <p>Equal Minds Initiative — helping every student learn, grow, and succeed.</p>
-      </div>
-      <p class="copyright">© <span id="year"></span> Equal Minds Initiative. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="script.js" defer></script>
+<!-- Old menu is hidden but kept so script.js still finds it -->
+<header class="site-header" hidden><button class="nav-toggle" aria-expanded="false"></button><nav class="nav-links"><a href="#home">Home</a><div class="nav-dropdown"><button class="dropdown-toggle" aria-expanded="false">Contact</button><div class="dropdown-menu" id="contactMenu"></div></div></nav></header>
+<div class="banner" aria-hidden="true"><div class="rib r1"><div class="run"><div><span>Free tutoring</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>School supplies</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Mentorship</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Free tutoring</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>School supplies</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Mentorship</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg></div><div><span>Free tutoring</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>School supplies</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Mentorship</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Free tutoring</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>School supplies</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Mentorship</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg></div></div></div><div class="rib r2"><div class="run"><div><span>Every mind counts</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Think differently</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Learn together</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Every mind counts</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Think differently</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Learn together</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg></div><div><span>Every mind counts</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Think differently</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Learn together</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Every mind counts</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Think differently</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><span>Learn together</span><svg class="spin" viewBox="-55 -55 310 310"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg></div></div></div></div>
+<main>
+<section id="home" class="hero">
+<p class="name">Equal Minds Initiative</p>
+<h1>You aren't behind.<br />You're just thinking differently.</h1>
+<p class="lead">Equal Minds Initiative helps underprivileged students learn and thrive through free tutoring, school supplies, and caring mentorship.</p>
+<p><a class="btn" href="#involved">Volunteer With Us</a> <a class="btn" href="#donate">Support a Student</a></p>
+<nav class="grid three" aria-label="Main"><a class="pc c0" href="#about"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0L200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 208 116 216C140 228 128 250 100 250C72 250 60 228 84 216C88 208 86 200 74 200Q40 193 0 200L0 0Z"/></svg><div class="in"><h3>About</h3><span class="lm">Learn more ›</span></div></a>
+<a class="pc c1 ib il" href="#programs"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0L200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 8 112 16 116C28 140 50 128 50 100C50 72 28 60 16 84C8 88 0 86 0 74Q7 40 0 0Z"/></svg><div class="in"><h3>Programs</h3><span class="lm">Learn more ›</span></div></a>
+<a class="pc c2 il" href="#impact"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0L200 0L200 200Q160 193 126 200C114 200 112 208 116 216C140 228 128 250 100 250C72 250 60 228 84 216C88 208 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 8 112 16 116C28 140 50 128 50 100C50 72 28 60 16 84C8 88 0 86 0 74Q7 40 0 0Z"/></svg><div class="in"><h3>Impact</h3><span class="lm">Learn more ›</span></div></a>
+<a class="pc c3 it" href="#involved"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0Q40 7 74 0C86 0 88 8 84 16C60 28 72 50 100 50C128 50 140 28 116 16C112 8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200L0 200L0 0Z"/></svg><div class="in"><h3>Get involved</h3><span class="lm">Learn more ›</span></div></a>
+<a class="pc c4 il" href="https://forms.gle/qsBbgKbRVrumvgT9A" target="_blank" rel="noopener noreferrer"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200L0 200Q7 160 0 126C0 114 8 112 16 116C28 140 50 128 50 100C50 72 28 60 16 84C8 88 0 86 0 74Q7 40 0 0Z"/></svg><div class="in"><h3>Tutor</h3><span class="lm">Learn more ›</span></div></a>
+<a class="pc c5 it il" href="#donate"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0Q40 7 74 0C86 0 88 8 84 16C60 28 72 50 100 50C128 50 140 28 116 16C112 8 114 0 126 0Q160 7 200 0L200 200L0 200Q7 160 0 126C0 114 8 112 16 116C28 140 50 128 50 100C50 72 28 60 16 84C8 88 0 86 0 74Q7 40 0 0Z"/></svg><div class="in"><h3>Donate</h3><span class="lm">Learn more ›</span></div></a>
+</nav>
+</section>
+<section id="about"><div class="box"><h2>Our Mission</h2><p>Here at EMI, our mission is to connect students from underserved communities with volunteer tutors, put essential learning supplies in their hands, and build the confidence they need to succeed in school and beyond.</p></div></section>
+<section id="programs"><h2>Our Programs</h2><div class="grid two"><article class="pc c0"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0L200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 208 116 216C140 228 128 250 100 250C72 250 60 228 84 216C88 208 86 200 74 200Q40 193 0 200L0 0Z"/></svg><div class="in"><h3>Free Tutoring</h3><p>One-on-one and small-group sessions in math, reading, science, and writing. In person and online.</p></div></article>
+<article class="pc c1 ib il"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0L200 0L200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 8 112 16 116C28 140 50 128 50 100C50 72 28 60 16 84C8 88 0 86 0 74Q7 40 0 0Z"/></svg><div class="in"><h3>School Supplies</h3><p>Backpacks, notebooks, calculators, and books so no student starts without the basics.</p></div></article>
+<article class="pc c2 it ir"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0Q40 7 74 0C86 0 88 8 84 16C60 28 72 50 100 50C128 50 140 28 116 16C112 8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 192 88 184 84C172 60 150 72 150 100C150 128 172 140 184 116C192 112 200 114 200 126Q193 160 200 200L0 200L0 0Z"/></svg><div class="in"><h3>Mentorship</h3><p>Role models who help with study habits, goal-setting, and planning for education.</p></div></article>
+<article class="pc c3"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0L200 200L0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><div class="in"><h3>Digital Access</h3><p>Help getting connected to devices and online learning resources.</p></div></article>
+</div></section>
+<section id="impact"><h2>Every number is a student.</h2><div class="grid two"><article class="pc c0"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0L200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200Q160 193 126 200C114 200 112 208 116 216C140 228 128 250 100 250C72 250 60 228 84 216C88 208 86 200 74 200Q40 193 0 200L0 0Z"/></svg><div class="in"><span class="stat-num" data-target="67676767">0</span><span class="stat-label">Students tutored</span></div></article>
+<article class="pc c1 ib il"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0L200 0L200 200Q160 193 126 200C114 200 112 192 116 184C140 172 128 150 100 150C72 150 60 172 84 184C88 192 86 200 74 200Q40 193 0 200Q7 160 0 126C0 114 8 112 16 116C28 140 50 128 50 100C50 72 28 60 16 84C8 88 0 86 0 74Q7 40 0 0Z"/></svg><div class="in"><span class="stat-num" data-target="0">0</span><span class="stat-label">Supply kits given</span></div></article>
+<article class="pc c2 it ir"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0Q40 7 74 0C86 0 88 8 84 16C60 28 72 50 100 50C128 50 140 28 116 16C112 8 114 0 126 0Q160 7 200 0Q193 40 200 74C200 86 192 88 184 84C172 60 150 72 150 100C150 128 172 140 184 116C192 112 200 114 200 126Q193 160 200 200L0 200L0 0Z"/></svg><div class="in"><span class="stat-num" data-target="10">0</span><span class="stat-label">Volunteer tutors</span></div></article>
+<article class="pc c3"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0Q40 7 74 0C86 0 88 -8 84 -16C60 -28 72 -50 100 -50C128 -50 140 -28 116 -16C112 -8 114 0 126 0Q160 7 200 0L200 200L0 200Q7 160 0 126C0 114 -8 112 -16 116C-28 140 -50 128 -50 100C-50 72 -28 60 -16 84C-8 88 0 86 0 74Q7 40 0 0Z"/></svg><div class="in"><span class="stat-num" data-target="33">0</span><span class="stat-label">Tutoring hours</span></div></article>
+</div></section>
+<section id="involved"><h2>There's a place for you at EMI.</h2><div class="grid three"><a class="pc c0" href="https://forms.gle/qsBbgKbRVrumvgT9A" target="_blank" rel="noopener noreferrer"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0L200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200L0 200L0 0Z"/></svg><div class="in"><h3>Become a Tutor</h3><p>Share an hour or two a week. No teaching degree required.</p><span class="lm">Sign up ›</span></div></a>
+<a class="pc c1 il" href="mailto:equalmindsinitiative1@gmail.com?subject=Organizing%20a%20Supply%20Drive"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0L200 0Q193 40 200 74C200 86 208 88 216 84C228 60 250 72 250 100C250 128 228 140 216 116C208 112 200 114 200 126Q193 160 200 200L0 200Q7 160 0 126C0 114 8 112 16 116C28 140 50 128 50 100C50 72 28 60 16 84C8 88 0 86 0 74Q7 40 0 0Z"/></svg><div class="in"><h3>Donate Supplies</h3><p>Organize a supply drive and help us fill backpacks.</p><span class="lm">Start a drive ›</span></div></a>
+<a class="pc c2 il" href="mailto:equalmindsinitiative1@gmail.com?subject=Partnering%20with%20EMI"><svg viewBox="-55 -55 310 310" aria-hidden="true"><path d="M0 0L200 0L200 200L0 200Q7 160 0 126C0 114 8 112 16 116C28 140 50 128 50 100C50 72 28 60 16 84C8 88 0 86 0 74Q7 40 0 0Z"/></svg><div class="in"><h3>Partner With Us</h3><p>Schools, libraries, and businesses can help us reach more students.</p><span class="lm">Partner ›</span></div></a>
+</div></section>
+<section id="donate"><div class="box">
+<h2>Your gift opens doors.</h2>
+<p class="donate-impact" id="donateImpact">$25 provides a full school supply kit for one student.</p>
+<div class="amounts"><button class="amount" data-amount="10">$10</button> <button class="amount active" data-amount="25">$25</button> <button class="amount" data-amount="50">$50</button> <button class="amount" data-amount="100">$100</button></div>
+<input type="number" id="customAmount" min="1" max="10000" step="1" inputmode="numeric" placeholder="Other amount ($)" aria-label="Other donation amount in dollars" />
+<button class="btn" id="donateBtn">Donate $25</button>
+<p class="fine">Connect this button to your payment provider (PayPal, Stripe, Givebutter, etc.).</p>
+</div></section>
+</main>
+<footer>
+<p><a href="https://www.instagram.com/equalmindsinitiative/" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://discord.gg/EMN6qVCVTB" target="_blank" rel="noopener noreferrer">Discord</a> <a href="mailto:equalmindsinitiative1@gmail.com">Gmail</a> <a href="https://forms.gle/qsBbgKbRVrumvgT9A" target="_blank" rel="noopener noreferrer">Become a Tutor</a> <a href="mailto:equalmindsinitiative1@gmail.com?subject=Organizing%20a%20Supply%20Drive">Organize a Drive</a> <a href="mailto:equalmindsinitiative1@gmail.com?subject=Partnering%20with%20EMI">Partner With Us</a></p>
+<p>© <span id="year"></span> Equal Minds Initiative. All rights reserved.</p>
+</footer>
+<script src="script.js" defer></script>
 </body>
 </html>
+ 
