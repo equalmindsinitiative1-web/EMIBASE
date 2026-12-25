@@ -79,10 +79,10 @@
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   Object.assign(canvas.style, {
-    position: "fixed", top: "0", left: "0", // stays with your screen
+    position: "fixed", top: "0", left: "0",
     width: "100%", height: "100%",
     pointerEvents: "none",
-    zIndex: "100" // in front of the page
+    zIndex: "-1" // behind your content
   });
   document.body.appendChild(canvas);
   const ctx = canvas.getContext("2d");
@@ -111,12 +111,14 @@
     ctx.fillStyle = "#fff";
     ctx.strokeStyle = "#3D8EE0";
     ctx.lineWidth = 1.5;
+    const span = h + 14;
     for (const f of flakes) {
-      f.y += f.v * step;
+      f.y = (f.y + f.v * step) % span;
       f.x += Math.sin(time / 1200 + f.p) * 12 * step;
-      if (f.y > h + 7) { f.y = -7; f.x = Math.random() * w; }
+      // Shift by the scroll position so flakes don't stick to your screen
+      const y = (((f.y - window.scrollY) % span) + span) % span - 7;
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.arc(f.x, y, f.r, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
     }
