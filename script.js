@@ -111,7 +111,7 @@
     const step = Math.min((time - last) / 1000, 0.05);
     last = time;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#A9CFF5"; // soft blue, no outline
+        ctx.fillStyle = "#fff";
     ctx.strokeStyle = "#3D8EE0";
     ctx.lineWidth = 1.5;
     const span = h + 14;
