@@ -95,20 +95,23 @@
     canvas.width = w * ratio;
     canvas.height = h * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    flakes = Array.from({ length: Math.min(140, Math.round(w / 9)) }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 3 + Math.random() * 3.5, // size
-      v: 18 + Math.random() * 35, // fall speed
-      p: Math.random() * 7
-    }));
+       flakes = Array.from({ length: Math.min(80, Math.round(w / 16)) }, () => {
+      const depth = Math.random() ** 2; // most flakes look far away, a few close
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.5 + depth * 2.5,   // size
+        v: 15 + depth * 25,     // closer flakes fall faster
+        p: Math.random() * 7
+      };
+    });
   }
 
   function draw(time) {
     const step = Math.min((time - last) / 1000, 0.05);
     last = time;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#fff";
+    ctx.fillStyle = "#A9CFF5"; // soft blue, no outline
     ctx.strokeStyle = "#3D8EE0";
     ctx.lineWidth = 1.5;
     const span = h + 14;
@@ -120,7 +123,7 @@
       ctx.beginPath();
       ctx.arc(f.x, y, f.r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
+
     }
     requestAnimationFrame(draw);
   }
