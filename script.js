@@ -83,7 +83,7 @@
     position: "fixed", top: "0", left: "0",
     width: "100%", height: "100%",
     pointerEvents: "none", // clicks pass through to the site
-    zIndex: "100"
+     zIndex: "-1"
   });
   document.body.appendChild(canvas);
   const ctx = canvas.getContext("2d");
@@ -117,7 +117,9 @@
       f.x += Math.sin(time / 1200 + f.p) * 12 * step;
       if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      const span = h + 10;
+      const y = (((f.y - window.scrollY) % span) + span) % span - 5; // moves with scrolling
+      ctx.arc(f.x, y, f.r, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
     }
