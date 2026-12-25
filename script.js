@@ -74,16 +74,15 @@
 // Falling snow overlay. Changes nothing else on the page.
 (function () {
   "use strict";
-  // Skip for visitors who have asked their device to reduce motion
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   Object.assign(canvas.style, {
-    position: "fixed", top: "0", left: "0",
+    position: "fixed", top: "0", left: "0", // stays with your screen
     width: "100%", height: "100%",
-    pointerEvents: "none", // clicks pass through to the site
-     zIndex: "-1"
+    pointerEvents: "none",
+    zIndex: "100" // in front of the page
   });
   document.body.appendChild(canvas);
   const ctx = canvas.getContext("2d");
@@ -96,13 +95,12 @@
     canvas.width = w * ratio;
     canvas.height = h * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    // Number of flakes: lower the 140 or raise the 9 for lighter snow
     flakes = Array.from({ length: Math.min(140, Math.round(w / 9)) }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       r: 3 + Math.random() * 3.5, // size
-      v: 18 + Math.random() * 35,   // fall speed
-      p: Math.random() * 7          // sway offset
+      v: 18 + Math.random() * 35, // fall speed
+      p: Math.random() * 7
     }));
   }
 
@@ -111,15 +109,14 @@
     last = time;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = "#fff";
-    ctx.strokeStyle = "#3D8EE0"; ctx.lineWidth = 1.5; // darker, thicker edge
+    ctx.strokeStyle = "#3D8EE0";
+    ctx.lineWidth = 1.5;
     for (const f of flakes) {
       f.y += f.v * step;
       f.x += Math.sin(time / 1200 + f.p) * 12 * step;
-      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      if (f.y > h + 7) { f.y = -7; f.x = Math.random() * w; }
       ctx.beginPath();
-      const span = h + 10;
-      const y = (((f.y - window.scrollY) % span) + span) % span - 5; // moves with scrolling
-      ctx.arc(f.x, y, f.r, 0, Math.PI * 2);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
     }
@@ -130,7 +127,6 @@
   resize();
   requestAnimationFrame(draw);
 })();
-
 // Snow that gradually piles up on the puzzle pieces
 (function () {
   "use strict";
