@@ -100,7 +100,7 @@
     flakes = Array.from({ length: Math.min(140, Math.round(w / 9)) }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1.5 + Math.random() * 2.5, // size
+      r: 3 + Math.random() * 3.5, // size
       v: 18 + Math.random() * 35,   // fall speed
       p: Math.random() * 7          // sway offset
     }));
@@ -111,7 +111,7 @@
     last = time;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = "#fff";
-    ctx.strokeStyle = "#7FB6EE"; // blue edge so flakes show on a light page
+    ctx.strokeStyle = "#3D8EE0"; ctx.lineWidth = 1.5; // darker, thicker edge
     for (const f of flakes) {
       f.y += f.v * step;
       f.x += Math.sin(time / 1200 + f.p) * 12 * step;
