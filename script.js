@@ -17,8 +17,7 @@
     document.querySelectorAll("[data-page]").forEach((el) => {
       el.hidden = el.dataset.page !== page;
     });
-    tabs.hidden = page === "home";
-    tabs.querySelectorAll("a").forEach((a) => {
+      tabs.querySelectorAll("a").forEach((a) => {
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
