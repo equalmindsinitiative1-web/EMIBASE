@@ -70,3 +70,144 @@
     document.getElementById("gift").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 })();
+
+// Falling snow overlay. Changes nothing else on the page.
+(function () {
+  "use strict";
+  // Skip for visitors who have asked their device to reduce motion
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  Object.assign(canvas.style, {
+    position: "fixed", top: "0", left: "0",
+    width: "100%", height: "100%",
+    pointerEvents: "none", // clicks pass through to the site
+    zIndex: "100"
+  });
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  let w, h, flakes, last = 0;
+
+  function resize() {
+    const ratio = window.devicePixelRatio || 1;
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    canvas.width = w * ratio;
+    canvas.height = h * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    // Number of flakes: lower the 140 or raise the 9 for lighter snow
+    flakes = Array.from({ length: Math.min(140, Math.round(w / 9)) }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1.5 + Math.random() * 2.5, // size
+      v: 18 + Math.random() * 35,   // fall speed
+      p: Math.random() * 7          // sway offset
+    }));
+  }
+
+  function draw(time) {
+    const step = Math.min((time - last) / 1000, 0.05);
+    last = time;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#fff";
+    ctx.strokeStyle = "#7FB6EE"; // blue edge so flakes show on a light page
+    for (const f of flakes) {
+      f.y += f.v * step;
+      f.x += Math.sin(time / 1200 + f.p) * 12 * step;
+      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(draw);
+})();
+
+// Snow that gradually piles up on the puzzle pieces
+(function () {
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const piles = Array.from(
+    document.querySelectorAll(".menu svg path, .steps svg path, .piece svg path")
+  ).map((path) => ({ path, bins: null }));
+
+  // Where the interlocking grids overlap, only the top row is open to the sky
+  function exposed(svg) {
+    const grid = svg.closest(".menu, .pieces");
+    if (!grid || window.innerWidth <= 700) return true;
+    return svg.getBoundingClientRect().top - grid.querySelector("svg").getBoundingClientRect().top < 40;
+  }
+
+  function setup(pile) {
+    const path = pile.path;
+    const s = path.ownerSVGElement.viewBox.baseVal.width / 268; // scale for large pieces
+    const size = 4 * s, top = new Map(), length = path.getTotalLength();
+    for (let l = 0; l <= length; l += 2 * s) {
+      const p = path.getPointAtLength(l), i = Math.round(p.x / size);
+      if (!top.has(i) || p.y < top.get(i)) top.set(i, p.y);
+    }
+    const bins = Array.from(top.keys()).sort((a, b) => a - b)
+      .map((i) => ({ x: i * size, y: top.get(i), d: 0 }));
+    bins.forEach((b, i) => {
+      const a = bins[i - 1] || b, c = bins[i + 1] || b;
+      // Snow slides off steep slopes and settles on flat spots
+      const slope = Math.abs(c.y - a.y) / (2 * size);
+      b.hold = Math.max(0, 1 - slope / 1.5);
+      b.max = 15 * s * b.hold * (0.7 + Math.random() * 0.3);
+    });
+    const snow = document.createElementNS(NS, "path");
+    snow.style.cssText = "fill:#fff;stroke:#9CC8F5;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none";
+    path.after(snow); // inside the same group, so it moves with the piece
+    Object.assign(pile, { bins, snow, s });
+  }
+
+  function grow(pile) {
+    const { bins, snow, s } = pile;
+    for (let n = 0; n < 6; n++) {
+      const i = Math.floor(Math.random() * bins.length), amount = Math.random() * 2.5 * s;
+      [0.15, 0.6, 1, 0.6, 0.15].forEach((weight, k) => {
+        const b = bins[i + k - 2];
+        if (b) b.d = Math.min(b.max, b.d + amount * weight * b.hold);
+      });
+    }
+    let d = "", run = [];
+    const flush = () => {
+      if (run.length > 2) {
+        const upper = run.map((b, i) => {
+          const a = run[i - 1], c = run[i + 1];
+          const depth = a && c ? (a.d + 2 * b.d + c.d) / 4 : b.d * 0.3; // soft edges
+          return b.x + " " + (b.y - depth);
+        });
+        const lower = run.map((b) => b.x + " " + (b.y + s)).reverse();
+        d += "M" + upper.join("L") + "L" + lower.join("L") + "Z";
+      }
+      run = [];
+    };
+    bins.forEach((b) => {
+      const prev = run[run.length - 1];
+      if (prev && Math.abs(b.y - prev.y) > 12 * s) flush();
+      if (b.d > 0.8 * s) run.push(b); else flush();
+    });
+    flush();
+    snow.setAttribute("d", d);
+  }
+
+  setInterval(() => {
+    if (document.hidden) return;
+    piles.forEach((pile) => {
+      const svg = pile.path.ownerSVGElement;
+      if (!svg.getBoundingClientRect().width) return; // page not showing
+      if (!pile.bins) setup(pile);
+      const open = exposed(svg);
+      pile.snow.style.display = open ? "" : "none";
+      if (open) grow(pile);
+    });
+  }, 150);
+})();
