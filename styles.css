@@ -74,7 +74,14 @@ svg path{stroke:#0A57D0}
 
 /* boxes */
 .box{background:#DCEBFF;border:4px solid #0A57D0;border-radius:26px;padding:40px 32px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;text-align:left;margin-top:20px}
+.split{
+  display:grid;
+  grid-template-columns: 45% 55%;
+  gap:0;
+  align-items:center;
+  text-align:left;
+  margin-top:20px;
+}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:36px}
 .facts>div{background:#fff;border:3px solid #0A57D0;border-radius:18px;padding:20px 16px;transition:scale .2s;overflow-wrap:anywhere}
 .facts>div:hover{scale:1.08}
