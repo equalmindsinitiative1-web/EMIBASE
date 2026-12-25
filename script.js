@@ -120,7 +120,7 @@
       ctx.beginPath();
       ctx.arc(f.x, y, f.r, 0, Math.PI * 2);
       ctx.fill();
-
+      ctx.stroke();
     }
     requestAnimationFrame(draw);
   }
