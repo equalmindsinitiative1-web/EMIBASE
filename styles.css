@@ -121,3 +121,9 @@ footer .about{max-width:270px}
 @keyframes float{0%,100%{translate:0 -7px;rotate:-2deg}50%{translate:0 7px;rotate:2deg}}
 @keyframes neon{from{text-shadow:0 0 2px #fff}to{text-shadow:0 0 6px #fff,0 0 14px #fff}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* keep the tilted banners from being cut off on wide screens */
+@media (min-width: 701px) {
+  .banner { height: calc(max(40px, 3.9vw) + 152px + 2.9vw); }
+  .a1 { top: max(40px, 3.9vw); }
+  .a2 { top: calc(max(40px, 3.9vw) + 72px); }
+}
